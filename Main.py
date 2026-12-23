@@ -34,6 +34,22 @@ subjects = { # 과목 목록
 }
 
 selection_rules = {1: {1: 0, 2: 0}, 2: {1: 3, 2: 4}, 3: {1: 3}}
+# 뒤로가기 기능
+def go_back():
+    previous_steps = {
+        1: 0,
+        2: 1,
+        3: 2,
+        4: 3,
+        5: 4,
+        10: 0,
+        11: 10,
+        15: 10
+    }
+
+    current_step = st.session_state.step
+    st.session_state.step = previous_steps.get(current_step, 0)
+    st.rerun()
 
 def grade9(rank, total):
     percent = rank / total * 100
@@ -113,6 +129,8 @@ elif st.session_state.step == 1:
         st.session_state.semester = semester
         st.session_state.step = 2
         st.rerun()
+    if st.button("⬅️ 뒤로가기"):
+        go_back()    
 
 # Step 2: 과목 선택
 elif st.session_state.step == 2:
@@ -142,7 +160,9 @@ elif st.session_state.step == 2:
                 del st.session_state.grade_df
             st.session_state.step = 3
             st.rerun()
-
+    
+    if st.button("⬅️ 뒤로가기"):
+        go_back()
 # Step 3: 성적 입력
 elif st.session_state.step == 3:
     grade = st.session_state.grade
@@ -178,6 +198,8 @@ elif st.session_state.step == 3:
             st.session_state.grade_df = edited_df
             st.session_state.step = 4
             st.rerun()
+    if st.button("⬅️ 뒤로가기"):
+        go_back()
 
 # Step 4: 등급 계산 결과
 elif st.session_state.step == 4:
@@ -210,6 +232,8 @@ elif st.session_state.step == 4:
         st.session_state.step = 5
         st.rerun()
 
+    if st.button("⬅️ 뒤로가기"):
+        go_back()
 # Step 5: 목표 성적 시뮬레이션
 elif st.session_state.step == 5:
     st.header("🎯 목표 성적 분석")
@@ -269,11 +293,15 @@ elif st.session_state.step == 5:
         st.info(f"💡 목표 평균 **{target_avg:.2f}** 이하를 달성하려면 최적 조합 기준으로 **총 약 {best_total_change}등**의 상승이 필요합니다.")
     else:
         st.error("현재 성적에서 설정한 목표 평균을 달성할 수 있는 등급 조합을 찾지 못했습니다. (목표를 조금 더 완화해 보세요.)")
+    
+    if st.button("⬅️ 이전 화면으로"):
+        go_back()
 
+   
     if st.button("처음으로 돌아가기"):
         st.session_state.step = 0
         st.rerun()
-
+    
 # Step 10: 생기부 분석 난이도 선택
 elif st.session_state.step == 10:
     st.header("📚 생기부 분석 스타일 선택")
@@ -291,7 +319,8 @@ elif st.session_state.step == 10:
             st.session_state.analysis_level = "Normal"
             st.session_state.step = 15
             st.rerun()
-
+    if st.button("⬅️ 뒤로가기"):
+        go_back()
 # Step 11: 매운맛 분석
 elif st.session_state.step == 11:
     st.header("🔥 매운맛 생기부 분석")
@@ -388,7 +417,8 @@ elif st.session_state.step == 11:
                 file_name=파일명,
                 mime="text/plain"
             )
-
+    if st.button("⬅️ 뒤로가기"):
+         go_back()
 # Step 15: 순한맛 분석
 elif st.session_state.step == 15:
     st.header("🍃 순한맛 생기부 분석")
@@ -480,8 +510,12 @@ elif st.session_state.step == 15:
             파일명 = f"순한맛_분석_{희망대학}_{희망학과}.txt"
 
             st.download_button(
-                            label="📥 분석 결과 다운로드",
-                            data=분석_결과,
-                            file_name=파일명,
-                            mime="text/plain"
-                        )
+                label="📥 분석 결과 다운로드",
+                data=분석_결과,
+                file_name=파일명,
+                mime="text/plain"
+            )
+
+            if st.button("⬅️ 뒤로가기"):
+                go_back() 
+                    
