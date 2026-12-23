@@ -39,7 +39,7 @@ subjects = { # 과목 목록
     }
 }
 
-selection_rules = {1: {1: 0, 2: 0}, 2: {1: 3, 2: 4}, 3: {1: 3}}
+selection_rules = {1: {1: 1, 2: 1}, 2: {1: 3, 2: 4}, 3: {1: 3}}
 # 뒤로가기 기능
 def go_back():
     previous_steps = {
